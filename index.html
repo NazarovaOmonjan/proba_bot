@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Mini App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1 id="user-name">Salom!</h1>
+            <p>Xizmatlarimizdan foydalaning</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h3>Buyurtma berish</h3>
+                <p>Eng sara mahsulotlar faqat siz uchun.</p>
+                <button class="main-button" onclick="showAlert()">Sotib olish</button>
+            </div>
+
+            <div class="card">
+                <h3>Sozlamalar</h3>
+                <p>Profil ma'lumotlarini tahrirlash.</p>
+                <button class="secondary-button">Ochish</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Telegram Web App init
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Ilovani to'liq ekranga yoyish
+
+        // Foydalanuvchi ismini chiqarish
+        if (tg.initDataUnsafe?.user) {
+            document.getElementById('user-name').innerText = `Salom, ${tg.initDataUnsafe.user.first_name}!`;
+        }
+
+        function showAlert() {
+            tg.showAlert("Buyurtmangiz qabul qilindi!");
+        }
+    </script>
+</body>
+</html>
